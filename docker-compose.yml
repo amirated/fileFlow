@@ -1,0 +1,41 @@
+# Local stand-ins for the managed services. Production uses Neon (Postgres)
+# and Google Cloud Storage; nothing here is deployed.
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: fileflow
+      POSTGRES_PASSWORD: fileflow
+      POSTGRES_DB: fileflow
+    ports:
+      - '5432:5432'
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U fileflow -d fileflow']
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  # Emulates the Cloud Storage JSON and XML APIs. Each folder under
+  # dev/gcs-data becomes a bucket at startup (fileflow-local by default).
+  gcs:
+    image: fsouza/fake-gcs-server:latest
+    command:
+      [
+        '-scheme',
+        'http',
+        '-port',
+        '4443',
+        '-external-url',
+        'http://localhost:4443',
+        '-data',
+        '/data',
+      ]
+    ports:
+      - '4443:4443'
+    volumes:
+      - ./dev/gcs-data:/data
+
+volumes:
+  postgres-data:

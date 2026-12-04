@@ -1,0 +1,16 @@
+{
+  "name": "@fileflow/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/server.js",
+  "scripts": {
+    "dev": "PORT=${PORT:-8080} tsx watch --env-file-if-exists=../../.env --conditions=@fileflow/source src/server.ts",
+    "start": "node dist/server.js"
+  },
+  "dependencies": {
+    "@fileflow/platform": "0.0.0",
+    "fastify": "^5.12.8",
+    "typebox": "^1.4.7"
+  }
+}
