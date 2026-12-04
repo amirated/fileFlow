@@ -21,6 +21,8 @@ milestone by milestone; see [docs/local-dev.md](docs/local-dev.md) to run it.
 npm ci            # install
 npm run check     # typecheck + lint + format check
 npm test          # unit tests
+npm run test:integration # Postgres tests (docker compose up -d postgres first)
+npm run db:migrate # apply migrations to DATABASE_URL
 npm run build     # compile every package to dist/
 npm run dev:api   # API on :8080 with reload
 npm run dev:worker # worker on :8081 with reload

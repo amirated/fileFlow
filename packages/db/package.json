@@ -1,0 +1,33 @@
+{
+  "name": "@fileflow/db",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "@fileflow/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "migrations"
+  ],
+  "bin": {
+    "fileflow-migrate": "./dist/cli/migrate.js"
+  },
+  "scripts": {
+    "migrate": "tsx --env-file-if-exists=../../.env --conditions=@fileflow/source src/cli/migrate.ts",
+    "generate": "drizzle-kit generate"
+  },
+  "dependencies": {
+    "@fileflow/contracts": "0.0.0",
+    "drizzle-orm": "^0.45.4",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@types/pg": "^8.15.0",
+    "drizzle-kit": "^0.31.11"
+  }
+}

@@ -4,7 +4,7 @@
 
 - Node.js 22.12 or newer (`nvm use` reads `.nvmrc`)
 - npm 10 or newer (ships with Node)
-- Docker Desktop, for Postgres and the Cloud Storage emulator (needed from Milestone 2)
+- Docker Desktop, for Postgres and the Cloud Storage emulator
 
 ## First run
 
@@ -14,6 +14,32 @@ cp .env.example .env
 npm run check
 npm test
 ```
+
+## Database
+
+```sh
+docker compose up -d postgres
+npm run db:migrate          # applies packages/db/migrations in journal order
+npm run test:integration    # runs against the compose database
+```
+
+The schema lives in `packages/db/src/schema.ts` as Drizzle table definitions, and queries use
+Drizzle's query builder. To change the schema, edit that file and generate a migration:
+
+```sh
+npm run db:generate -- --name add_something   # writes packages/db/migrations/NNNN_add_something.sql
+```
+
+Review the generated SQL and commit it with its `meta/` snapshot. drizzle-kit only generates
+migrations; our own migrator applies them. Each runs once, in its own transaction, and its
+checksum is recorded; editing a migration that has already been applied makes the migrator refuse
+to run, so generate a new one instead. Concurrent migrators (two deploys at once) wait on a
+Postgres advisory lock.
+
+Integration tests create a private database per test file, migrate it, and drop it afterwards, so
+they can run in parallel and leave nothing behind. The test role needs `CREATEDB` (the compose
+user has it). Point them at another server with
+`TEST_DATABASE_URL=postgres://… npm run test:integration`.
 
 ## Running the services
 

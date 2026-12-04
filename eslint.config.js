@@ -25,7 +25,7 @@ export default tseslint.config(
     },
   },
   {
-    files: ['**/test/**/*.ts', '*.config.ts', '*.config.js'],
+    files: ['**/test/**/*.ts', '**/*.config.ts', '**/*.config.js'],
     rules: {
       // Tests use the root workspace's dev tools (vitest) and never ship.
       'import-x/no-extraneous-dependencies': 'off',
@@ -33,7 +33,7 @@ export default tseslint.config(
     },
   },
   {
-    files: ['*.config.js', '*.config.ts'],
+    files: ['**/*.config.js', '**/*.config.ts'],
     ...tseslint.configs.disableTypeChecked,
   },
   prettier,

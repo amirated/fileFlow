@@ -1,0 +1,17 @@
+{
+  "name": "@fileflow/contracts",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "@fileflow/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "dependencies": {
+    "typebox": "^1.4.7",
+    "ulid": "^3.0.2"
+  }
+}
